@@ -1,0 +1,44 @@
+# Go
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.a
+*.obj
+*.prof
+*.test
+*.out
+/vendor/
+/tmp/
+/log/
+/shop.db
+/shop.db-journal
+
+# Node.js / Vue.js
+/node_modules
+/dist
+/npm-debug.log
+/yarn-debug.log
+/yarn-error.log
+/package-lock.json
+/yarn.lock
+/.vite/
+/.vscode/
+
+# Docker
+/tmp
+/build
+*.log
+*.tar
+*.tar.gz
+*.zip
+*.rar
+*.7z
+*.bak
+*.swp
+.DS_Store
+.env
+.env.*
+!.env.example
+mise.toml
