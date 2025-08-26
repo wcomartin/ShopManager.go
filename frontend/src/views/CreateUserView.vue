@@ -3,6 +3,11 @@
     <h1>Create User</h1>
     <form @submit.prevent="createUser">
       <input type="text" v-model="name" placeholder="Name" required />
+      <input type="text" v-model="firstName" placeholder="First Name" required />
+      <input type="text" v-model="lastName" placeholder="Last Name" required />
+      <input type="text" v-model="employeeId" placeholder="Employee ID" required />
+      <input type="text" v-model="department" placeholder="Department" required />
+      <input type="date" v-model="startDate" placeholder="Start Date" required />
       <input type="email" v-model="email" placeholder="Email" required />
       <input type="password" v-model="password" placeholder="Password" required />
       <button type="submit">Create</button>
@@ -17,6 +22,11 @@ export default {
   data() {
     return {
       name: '',
+      firstName: '',
+      lastName: '',
+      employeeId: '',
+      department: '',
+      startDate: '',
       email: '',
       password: '',
     };
@@ -34,6 +44,11 @@ export default {
           '/api/users',
           {
             name: this.name,
+            first_name: this.firstName,
+            last_name: this.lastName,
+            employee_id: this.employeeId,
+            department: this.department,
+            start_date: this.startDate,
             email: this.email,
             password: this.password,
           },

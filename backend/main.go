@@ -9,6 +9,7 @@ import (
 	"github.com/rs/cors" // New import
 
 	"github.com/wcomartin/ShopManager.go/auth"
+	"github.com/wcomartin/ShopManager.go/inventory" // New import
 	"github.com/wcomartin/ShopManager.go/seed"
 	"gorm.io/gorm"
 	sqlite "github.com/glebarez/sqlite" // New import for pure Go SQLite driver
@@ -21,7 +22,7 @@ func main() {
 	}
 
 	// Migrate the schema
-	db.AutoMigrate(&auth.User{})
+	db.AutoMigrate(&auth.User{}, &inventory.Product{}, &inventory.SKU{}, &inventory.InventoryTransaction{})
 
 	// Seed data
 	seed.Seed(db) // Call the seed function
@@ -38,8 +39,16 @@ func main() {
 	fs := http.FileServer(http.Dir("../frontend/dist"))
 	mux.Handle("/", fs)
 
-	// Apply CORS middleware to the mux
-	corsHandler := cors.Default().Handler(mux)
+	// Explicitly configure CORS
+	corsOptions := cors.Options{
+		AllowedOrigins: []string{"*"}, // Allow all origins for development
+		AllowedMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowedHeaders: []string{"Authorization", "Content-Type"},
+		ExposedHeaders: []string{"Link"},
+		AllowCredentials: true,
+		MaxAge: 300, // Maximum age of preflight response
+	}
+	corsHandler := cors.New(corsOptions).Handler(mux) // Wrap the mux with CORS middleware
 
 	fmt.Println("Server starting on port 8080...")
 	http.ListenAndServe(":8080", corsHandler) // Use the CORS wrapped handler

@@ -16,9 +16,19 @@ var JWT_SECRET = []byte("supersecretkey") // In production, use a more secure ke
 
 type User struct {
 	gorm.Model
-	Name     string `json:"name"`
-	Email    string `json:"email" gorm:"unique"`
-	Password string `json:"password,omitempty"`
+	Name       string    `json:"name"`
+	FirstName  string    `json:"first_name"`
+	LastName   string    `json:"last_name"`
+	EmployeeID string    `json:"employee_id" gorm:"unique"`
+	Department string    `json:"department"`
+	StartDate  time.Time `json:"start_date"`
+	LastLogin  time.Time `json:"last_login"`
+	LoginIP    string    `json:"login_ip"`
+	CreatedBy  uint      `json:"created_by"`
+	UpdatedBy  uint      `json:"updated_by"`
+	Email      string    `json:"email" gorm:"unique"`
+	Password   string    `json:"password,omitempty"`
+	Role       string    `json:"role" gorm:"default:'user'"` // New Role field
 }
 
 func RegisterRoutes(mux *http.ServeMux, db *gorm.DB) {
@@ -115,12 +125,21 @@ func loginHandler(db *gorm.DB) http.HandlerFunc {
 		}
 
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{"token": tokenString})
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"token": tokenString,
+			"role":  user.Role, // Include role in response
+		})
 	}
 }
 
 func Middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// Allow OPTIONS requests to pass through without authentication
+		if r.Method == http.MethodOptions {
+			next.ServeHTTP(w, r)
+			return
+		}
+
 		tokenString := r.Header.Get("Authorization")
 		if tokenString == "" {
 			http.Error(w, "Missing authorization header", http.StatusUnauthorized)

@@ -6,7 +6,7 @@
     </router-link>
     <ul>
       <li v-for="user in users" :key="user.ID">
-        {{ user.Name }} ({{ user.Email }})
+        {{ user.FirstName }} {{ user.LastName }} ({{ user.Email }}) - Employee ID: {{ user.EmployeeID }} - Department: {{ user.Department }} - Start Date: {{ new Date(user.StartDate).toLocaleDateString() }} - Created At: {{ new Date(user.CreatedAt).toLocaleString() }} - Updated At: {{ new Date(user.UpdatedAt).toLocaleString() }}
       </li>
     </ul>
   </div>
