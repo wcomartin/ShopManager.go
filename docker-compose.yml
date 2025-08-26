@@ -10,6 +10,7 @@ services:
     environment:
       - APP_ENV=development
     volumes:
+      - ./backend:/app # Mount the backend code for hot-reloading
       - shop_db:/app/data # Mount a named volume to a directory
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/api/hello"]
@@ -23,6 +24,8 @@ services:
       dockerfile: Dockerfile
     ports:
       - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8080 # Use localhost for browser access
     volumes:
       - ./frontend:/app
       - /app/node_modules

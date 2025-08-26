@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"os"
+
+	"github.com/rs/cors" // New import
 
 	"github.com/wcomartin/ShopManager.go/auth"
-	"github.com/wcomartin/ShopManager.go/seed" // New import
-	"golang.org/x/crypto/bcrypt"
-	"gorm.io/driver/sqlite"
+	"github.com/wcomartin/ShopManager.go/seed"
 	"gorm.io/gorm"
+	sqlite "github.com/glebarez/sqlite" // New import for pure Go SQLite driver
 )
 
 func main() {
@@ -38,6 +38,9 @@ func main() {
 	fs := http.FileServer(http.Dir("../frontend/dist"))
 	mux.Handle("/", fs)
 
+	// Apply CORS middleware to the mux
+	corsHandler := cors.Default().Handler(mux)
+
 	fmt.Println("Server starting on port 8080...")
-	http.ListenAndServe(":8080", mux)
+	http.ListenAndServe(":8080", corsHandler) // Use the CORS wrapped handler
 }
